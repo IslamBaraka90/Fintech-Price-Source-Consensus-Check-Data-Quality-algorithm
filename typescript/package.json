@@ -1,0 +1,29 @@
+{
+  "name": "fintech-price-consensus",
+  "version": "0.1.0",
+  "description": "Auditable median/MAD price consensus with owner-independence gating, contract compatibility checks, and leave-one-out fragility analysis.",
+  "keywords": [
+    "fintech",
+    "consensus",
+    "median",
+    "mad",
+    "robust-statistics",
+    "data-quality",
+    "market-data"
+  ],
+  "homepage": "https://github.com/IslamBaraka90/Fintech-Price-Source-Consensus-Check-Data-Quality-algorithm",
+  "license": "MIT",
+  "author": "The Fintech Builder",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --experimental-strip-types --test \"test/*.test.ts\"",
+    "example": "node --experimental-strip-types examples/quickstart.ts"
+  },
+  "devDependencies": { "typescript": "^5.7.0" }
+}

@@ -1,0 +1,2057 @@
+{
+ "license": "CC0-1.0 synthetic",
+ "as_of": "2026-07-13T13:30:01.000Z",
+ "contract": {
+  "instrument_id": "SYNTH-USD",
+  "currency": "USD",
+  "price_type": "last_trade",
+  "adjustment": "unadjusted",
+  "session": "regular"
+ },
+ "policy": {
+  "minimum_independent_sources": 3,
+  "z_threshold": 3.5,
+  "absolute_tolerance": 0.03,
+  "maximum_tolerance": 0.15,
+  "max_age_ms": 500,
+  "expected_contract": {
+   "instrument_id": "SYNTH-USD",
+   "currency": "USD",
+   "price_type": "last_trade",
+   "adjustment": "unadjusted",
+   "session": "regular"
+  }
+ },
+ "sources": {
+  "A": {
+   "owner_id": "OWNER-A"
+  },
+  "B": {
+   "owner_id": "OWNER-B"
+  },
+  "C": {
+   "owner_id": "OWNER-C"
+  },
+  "D": {
+   "owner_id": "OWNER-D"
+  },
+  "E": {
+   "owner_id": "OWNER-E"
+  },
+  "F": {
+   "owner_id": "OWNER-F"
+  },
+  "M1": {
+   "owner_id": "OWNER-M"
+  },
+  "M2": {
+   "owner_id": "OWNER-M"
+  }
+ },
+ "stale_event_time": "2026-07-13T13:30:00.000Z",
+ "cases": [
+  {
+   "scenario": "clean",
+   "label": "Clean control and isolated error",
+   "index": 0,
+   "snapshot": {
+    "as_of": "2026-07-13T13:30:01.000Z",
+    "quotes": [
+     {
+      "source_id": "A",
+      "owner_id": "OWNER-A",
+      "price": 100.0,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "B",
+      "owner_id": "OWNER-B",
+      "price": 100.01,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "C",
+      "owner_id": "OWNER-C",
+      "price": 100.02,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "D",
+      "owner_id": "OWNER-D",
+      "price": 100.01,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     }
+    ]
+   },
+   "expected_status": "consensus",
+   "expected": {
+    "status": "consensus",
+    "reason": "quorum_met",
+    "consensus_price": 100.01,
+    "inliers": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "outliers": [],
+    "diagnostics": {
+     "observed_source_count": 4,
+     "eligible_independent_source_count": 4,
+     "minimum_independent_sources": 3,
+     "excluded": [],
+     "initial_center": 100.01,
+     "mad": 0.0049999999999954525,
+     "robust_scale": 0.007412898443284585,
+     "adaptive_tolerance": 0.025945144551496047,
+     "absolute_tolerance": 0.03,
+     "applied_tolerance": 0.03,
+     "maximum_tolerance": 0.15,
+     "zero_mad_policy": "not_applicable",
+     "comparison_epsilon": 1e-12,
+     "inlier_independent_source_count": 4
+    }
+   }
+  },
+  {
+   "scenario": "clean",
+   "label": "Clean control and isolated error",
+   "index": 1,
+   "snapshot": {
+    "as_of": "2026-07-13T13:30:01.000Z",
+    "quotes": [
+     {
+      "source_id": "A",
+      "owner_id": "OWNER-A",
+      "price": 100.01,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "B",
+      "owner_id": "OWNER-B",
+      "price": 100.02,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "C",
+      "owner_id": "OWNER-C",
+      "price": 100.03,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "D",
+      "owner_id": "OWNER-D",
+      "price": 100.02,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     }
+    ]
+   },
+   "expected_status": "consensus",
+   "expected": {
+    "status": "consensus",
+    "reason": "quorum_met",
+    "consensus_price": 100.02,
+    "inliers": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "outliers": [],
+    "diagnostics": {
+     "observed_source_count": 4,
+     "eligible_independent_source_count": 4,
+     "minimum_independent_sources": 3,
+     "excluded": [],
+     "initial_center": 100.02,
+     "mad": 0.0049999999999954525,
+     "robust_scale": 0.007412898443284585,
+     "adaptive_tolerance": 0.025945144551496047,
+     "absolute_tolerance": 0.03,
+     "applied_tolerance": 0.03,
+     "maximum_tolerance": 0.15,
+     "zero_mad_policy": "not_applicable",
+     "comparison_epsilon": 1e-12,
+     "inlier_independent_source_count": 4
+    }
+   }
+  },
+  {
+   "scenario": "clean",
+   "label": "Clean control and isolated error",
+   "index": 2,
+   "snapshot": {
+    "as_of": "2026-07-13T13:30:01.000Z",
+    "quotes": [
+     {
+      "source_id": "A",
+      "owner_id": "OWNER-A",
+      "price": 100.02,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "B",
+      "owner_id": "OWNER-B",
+      "price": 100.03,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "C",
+      "owner_id": "OWNER-C",
+      "price": 100.04,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "D",
+      "owner_id": "OWNER-D",
+      "price": 100.4,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     }
+    ]
+   },
+   "expected_status": "consensus",
+   "expected": {
+    "status": "consensus",
+    "reason": "quorum_met",
+    "consensus_price": 100.03,
+    "inliers": [
+     "A",
+     "B",
+     "C"
+    ],
+    "outliers": [
+     "D"
+    ],
+    "diagnostics": {
+     "observed_source_count": 4,
+     "eligible_independent_source_count": 4,
+     "minimum_independent_sources": 3,
+     "excluded": [],
+     "initial_center": 100.035,
+     "mad": 0.010000000000005116,
+     "robust_scale": 0.01482579688659024,
+     "adaptive_tolerance": 0.05189028910306584,
+     "absolute_tolerance": 0.03,
+     "applied_tolerance": 0.05189028910306584,
+     "maximum_tolerance": 0.15,
+     "zero_mad_policy": "not_applicable",
+     "comparison_epsilon": 1e-12,
+     "inlier_independent_source_count": 3
+    }
+   }
+  },
+  {
+   "scenario": "clean",
+   "label": "Clean control and isolated error",
+   "index": 3,
+   "snapshot": {
+    "as_of": "2026-07-13T13:30:01.000Z",
+    "quotes": [
+     {
+      "source_id": "A",
+      "owner_id": "OWNER-A",
+      "price": 100.03,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "B",
+      "owner_id": "OWNER-B",
+      "price": 100.04,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "C",
+      "owner_id": "OWNER-C",
+      "price": 100.05,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "D",
+      "owner_id": "OWNER-D",
+      "price": 100.04,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     }
+    ]
+   },
+   "expected_status": "consensus",
+   "expected": {
+    "status": "consensus",
+    "reason": "quorum_met",
+    "consensus_price": 100.04,
+    "inliers": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "outliers": [],
+    "diagnostics": {
+     "observed_source_count": 4,
+     "eligible_independent_source_count": 4,
+     "minimum_independent_sources": 3,
+     "excluded": [],
+     "initial_center": 100.04,
+     "mad": 0.0049999999999954525,
+     "robust_scale": 0.007412898443284585,
+     "adaptive_tolerance": 0.025945144551496047,
+     "absolute_tolerance": 0.03,
+     "applied_tolerance": 0.03,
+     "maximum_tolerance": 0.15,
+     "zero_mad_policy": "not_applicable",
+     "comparison_epsilon": 1e-12,
+     "inlier_independent_source_count": 4
+    }
+   }
+  },
+  {
+   "scenario": "clean",
+   "label": "Clean control and isolated error",
+   "index": 4,
+   "snapshot": {
+    "as_of": "2026-07-13T13:30:01.000Z",
+    "quotes": [
+     {
+      "source_id": "A",
+      "owner_id": "OWNER-A",
+      "price": 100.04,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "B",
+      "owner_id": "OWNER-B",
+      "price": 100.05,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "C",
+      "owner_id": "OWNER-C",
+      "price": 100.06,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "D",
+      "owner_id": "OWNER-D",
+      "price": 100.05,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     }
+    ]
+   },
+   "expected_status": "consensus",
+   "expected": {
+    "status": "consensus",
+    "reason": "quorum_met",
+    "consensus_price": 100.05,
+    "inliers": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "outliers": [],
+    "diagnostics": {
+     "observed_source_count": 4,
+     "eligible_independent_source_count": 4,
+     "minimum_independent_sources": 3,
+     "excluded": [],
+     "initial_center": 100.05,
+     "mad": 0.0049999999999954525,
+     "robust_scale": 0.007412898443284585,
+     "adaptive_tolerance": 0.025945144551496047,
+     "absolute_tolerance": 0.03,
+     "applied_tolerance": 0.03,
+     "maximum_tolerance": 0.15,
+     "zero_mad_policy": "not_applicable",
+     "comparison_epsilon": 1e-12,
+     "inlier_independent_source_count": 4
+    }
+   }
+  },
+  {
+   "scenario": "clean",
+   "label": "Clean control and isolated error",
+   "index": 5,
+   "snapshot": {
+    "as_of": "2026-07-13T13:30:01.000Z",
+    "quotes": [
+     {
+      "source_id": "A",
+      "owner_id": "OWNER-A",
+      "price": 100.05,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "B",
+      "owner_id": "OWNER-B",
+      "price": 100.06,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "C",
+      "owner_id": "OWNER-C",
+      "price": 100.07,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "D",
+      "owner_id": "OWNER-D",
+      "price": 100.06,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     }
+    ]
+   },
+   "expected_status": "consensus",
+   "expected": {
+    "status": "consensus",
+    "reason": "quorum_met",
+    "consensus_price": 100.06,
+    "inliers": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "outliers": [],
+    "diagnostics": {
+     "observed_source_count": 4,
+     "eligible_independent_source_count": 4,
+     "minimum_independent_sources": 3,
+     "excluded": [],
+     "initial_center": 100.06,
+     "mad": 0.0049999999999954525,
+     "robust_scale": 0.007412898443284585,
+     "adaptive_tolerance": 0.025945144551496047,
+     "absolute_tolerance": 0.03,
+     "applied_tolerance": 0.03,
+     "maximum_tolerance": 0.15,
+     "zero_mad_policy": "not_applicable",
+     "comparison_epsilon": 1e-12,
+     "inlier_independent_source_count": 4
+    }
+   }
+  },
+  {
+   "scenario": "zero-mad",
+   "label": "Zero MAD and inclusive floor",
+   "index": 0,
+   "snapshot": {
+    "as_of": "2026-07-13T13:30:01.000Z",
+    "quotes": [
+     {
+      "source_id": "A",
+      "owner_id": "OWNER-A",
+      "price": 100.0,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "B",
+      "owner_id": "OWNER-B",
+      "price": 100.0,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "C",
+      "owner_id": "OWNER-C",
+      "price": 100.0,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "D",
+      "owner_id": "OWNER-D",
+      "price": 100.4,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     }
+    ]
+   },
+   "expected_status": "consensus",
+   "expected": {
+    "status": "consensus",
+    "reason": "quorum_met",
+    "consensus_price": 100.0,
+    "inliers": [
+     "A",
+     "B",
+     "C"
+    ],
+    "outliers": [
+     "D"
+    ],
+    "diagnostics": {
+     "observed_source_count": 4,
+     "eligible_independent_source_count": 4,
+     "minimum_independent_sources": 3,
+     "excluded": [],
+     "initial_center": 100.0,
+     "mad": 0.0,
+     "robust_scale": 0.0,
+     "adaptive_tolerance": 0.0,
+     "absolute_tolerance": 0.03,
+     "applied_tolerance": 0.03,
+     "maximum_tolerance": 0.15,
+     "zero_mad_policy": "absolute_floor",
+     "comparison_epsilon": 1e-12,
+     "inlier_independent_source_count": 3
+    }
+   }
+  },
+  {
+   "scenario": "zero-mad",
+   "label": "Zero MAD and inclusive floor",
+   "index": 1,
+   "snapshot": {
+    "as_of": "2026-07-13T13:30:01.000Z",
+    "quotes": [
+     {
+      "source_id": "A",
+      "owner_id": "OWNER-A",
+      "price": 100.0,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "B",
+      "owner_id": "OWNER-B",
+      "price": 100.0,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "C",
+      "owner_id": "OWNER-C",
+      "price": 100.0,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "D",
+      "owner_id": "OWNER-D",
+      "price": 100.03,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     }
+    ]
+   },
+   "expected_status": "consensus",
+   "expected": {
+    "status": "consensus",
+    "reason": "quorum_met",
+    "consensus_price": 100.0,
+    "inliers": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "outliers": [],
+    "diagnostics": {
+     "observed_source_count": 4,
+     "eligible_independent_source_count": 4,
+     "minimum_independent_sources": 3,
+     "excluded": [],
+     "initial_center": 100.0,
+     "mad": 0.0,
+     "robust_scale": 0.0,
+     "adaptive_tolerance": 0.0,
+     "absolute_tolerance": 0.03,
+     "applied_tolerance": 0.03,
+     "maximum_tolerance": 0.15,
+     "zero_mad_policy": "absolute_floor",
+     "comparison_epsilon": 1e-12,
+     "inlier_independent_source_count": 4
+    }
+   }
+  },
+  {
+   "scenario": "zero-mad",
+   "label": "Zero MAD and inclusive floor",
+   "index": 2,
+   "snapshot": {
+    "as_of": "2026-07-13T13:30:01.000Z",
+    "quotes": [
+     {
+      "source_id": "A",
+      "owner_id": "OWNER-A",
+      "price": 100.01,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "B",
+      "owner_id": "OWNER-B",
+      "price": 100.01,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "C",
+      "owner_id": "OWNER-C",
+      "price": 100.01,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "D",
+      "owner_id": "OWNER-D",
+      "price": 100.04,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     }
+    ]
+   },
+   "expected_status": "consensus",
+   "expected": {
+    "status": "consensus",
+    "reason": "quorum_met",
+    "consensus_price": 100.01,
+    "inliers": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "outliers": [],
+    "diagnostics": {
+     "observed_source_count": 4,
+     "eligible_independent_source_count": 4,
+     "minimum_independent_sources": 3,
+     "excluded": [],
+     "initial_center": 100.01,
+     "mad": 0.0,
+     "robust_scale": 0.0,
+     "adaptive_tolerance": 0.0,
+     "absolute_tolerance": 0.03,
+     "applied_tolerance": 0.03,
+     "maximum_tolerance": 0.15,
+     "zero_mad_policy": "absolute_floor",
+     "comparison_epsilon": 1e-12,
+     "inlier_independent_source_count": 4
+    }
+   }
+  },
+  {
+   "scenario": "zero-mad",
+   "label": "Zero MAD and inclusive floor",
+   "index": 3,
+   "snapshot": {
+    "as_of": "2026-07-13T13:30:01.000Z",
+    "quotes": [
+     {
+      "source_id": "A",
+      "owner_id": "OWNER-A",
+      "price": 100.02,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "B",
+      "owner_id": "OWNER-B",
+      "price": 100.02,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "C",
+      "owner_id": "OWNER-C",
+      "price": 100.02,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "D",
+      "owner_id": "OWNER-D",
+      "price": 100.06,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     }
+    ]
+   },
+   "expected_status": "consensus",
+   "expected": {
+    "status": "consensus",
+    "reason": "quorum_met",
+    "consensus_price": 100.02,
+    "inliers": [
+     "A",
+     "B",
+     "C"
+    ],
+    "outliers": [
+     "D"
+    ],
+    "diagnostics": {
+     "observed_source_count": 4,
+     "eligible_independent_source_count": 4,
+     "minimum_independent_sources": 3,
+     "excluded": [],
+     "initial_center": 100.02,
+     "mad": 0.0,
+     "robust_scale": 0.0,
+     "adaptive_tolerance": 0.0,
+     "absolute_tolerance": 0.03,
+     "applied_tolerance": 0.03,
+     "maximum_tolerance": 0.15,
+     "zero_mad_policy": "absolute_floor",
+     "comparison_epsilon": 1e-12,
+     "inlier_independent_source_count": 3
+    }
+   }
+  },
+  {
+   "scenario": "zero-mad",
+   "label": "Zero MAD and inclusive floor",
+   "index": 4,
+   "snapshot": {
+    "as_of": "2026-07-13T13:30:01.000Z",
+    "quotes": [
+     {
+      "source_id": "A",
+      "owner_id": "OWNER-A",
+      "price": 100.03,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "B",
+      "owner_id": "OWNER-B",
+      "price": 100.03,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "C",
+      "owner_id": "OWNER-C",
+      "price": 100.03,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "D",
+      "owner_id": "OWNER-D",
+      "price": 99.99,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     }
+    ]
+   },
+   "expected_status": "consensus",
+   "expected": {
+    "status": "consensus",
+    "reason": "quorum_met",
+    "consensus_price": 100.03,
+    "inliers": [
+     "A",
+     "B",
+     "C"
+    ],
+    "outliers": [
+     "D"
+    ],
+    "diagnostics": {
+     "observed_source_count": 4,
+     "eligible_independent_source_count": 4,
+     "minimum_independent_sources": 3,
+     "excluded": [],
+     "initial_center": 100.03,
+     "mad": 0.0,
+     "robust_scale": 0.0,
+     "adaptive_tolerance": 0.0,
+     "absolute_tolerance": 0.03,
+     "applied_tolerance": 0.03,
+     "maximum_tolerance": 0.15,
+     "zero_mad_policy": "absolute_floor",
+     "comparison_epsilon": 1e-12,
+     "inlier_independent_source_count": 3
+    }
+   }
+  },
+  {
+   "scenario": "zero-mad",
+   "label": "Zero MAD and inclusive floor",
+   "index": 5,
+   "snapshot": {
+    "as_of": "2026-07-13T13:30:01.000Z",
+    "quotes": [
+     {
+      "source_id": "A",
+      "owner_id": "OWNER-A",
+      "price": 100.04,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "B",
+      "owner_id": "OWNER-B",
+      "price": 100.04,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "C",
+      "owner_id": "OWNER-C",
+      "price": 100.04,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "D",
+      "owner_id": "OWNER-D",
+      "price": 100.5,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     }
+    ]
+   },
+   "expected_status": "consensus",
+   "expected": {
+    "status": "consensus",
+    "reason": "quorum_met",
+    "consensus_price": 100.04,
+    "inliers": [
+     "A",
+     "B",
+     "C"
+    ],
+    "outliers": [
+     "D"
+    ],
+    "diagnostics": {
+     "observed_source_count": 4,
+     "eligible_independent_source_count": 4,
+     "minimum_independent_sources": 3,
+     "excluded": [],
+     "initial_center": 100.04,
+     "mad": 0.0,
+     "robust_scale": 0.0,
+     "adaptive_tolerance": 0.0,
+     "absolute_tolerance": 0.03,
+     "applied_tolerance": 0.03,
+     "maximum_tolerance": 0.15,
+     "zero_mad_policy": "absolute_floor",
+     "comparison_epsilon": 1e-12,
+     "inlier_independent_source_count": 3
+    }
+   }
+  },
+  {
+   "scenario": "eligibility",
+   "label": "Stale, mismatched, and shared-owner inputs",
+   "index": 0,
+   "snapshot": {
+    "as_of": "2026-07-13T13:30:01.000Z",
+    "quotes": [
+     {
+      "source_id": "A",
+      "owner_id": "OWNER-A",
+      "price": 100.0,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "B",
+      "owner_id": "OWNER-B",
+      "price": 100.01,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "C",
+      "owner_id": "OWNER-C",
+      "price": 100.02,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "D",
+      "owner_id": "OWNER-D",
+      "price": 100.01,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     }
+    ]
+   },
+   "expected_status": "consensus",
+   "expected": {
+    "status": "consensus",
+    "reason": "quorum_met",
+    "consensus_price": 100.01,
+    "inliers": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "outliers": [],
+    "diagnostics": {
+     "observed_source_count": 4,
+     "eligible_independent_source_count": 4,
+     "minimum_independent_sources": 3,
+     "excluded": [],
+     "initial_center": 100.01,
+     "mad": 0.0049999999999954525,
+     "robust_scale": 0.007412898443284585,
+     "adaptive_tolerance": 0.025945144551496047,
+     "absolute_tolerance": 0.03,
+     "applied_tolerance": 0.03,
+     "maximum_tolerance": 0.15,
+     "zero_mad_policy": "not_applicable",
+     "comparison_epsilon": 1e-12,
+     "inlier_independent_source_count": 4
+    }
+   }
+  },
+  {
+   "scenario": "eligibility",
+   "label": "Stale, mismatched, and shared-owner inputs",
+   "index": 1,
+   "snapshot": {
+    "as_of": "2026-07-13T13:30:01.000Z",
+    "quotes": [
+     {
+      "source_id": "A",
+      "owner_id": "OWNER-A",
+      "price": 100.01,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "B",
+      "owner_id": "OWNER-B",
+      "price": 100.02,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "C",
+      "owner_id": "OWNER-C",
+      "price": 100.03,
+      "event_time": "2026-07-13T13:30:00.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "D",
+      "owner_id": "OWNER-D",
+      "price": 100.02,
+      "event_time": "2026-07-13T13:30:00.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     }
+    ]
+   },
+   "expected_status": "insufficient_sources",
+   "expected": {
+    "status": "insufficient_sources",
+    "reason": "quorum_not_met_after_eligibility",
+    "consensus_price": null,
+    "inliers": [],
+    "outliers": [],
+    "diagnostics": {
+     "observed_source_count": 4,
+     "eligible_independent_source_count": 2,
+     "minimum_independent_sources": 3,
+     "excluded": [
+      {
+       "source": "C",
+       "reason": "stale"
+      },
+      {
+       "source": "D",
+       "reason": "stale"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "scenario": "eligibility",
+   "label": "Stale, mismatched, and shared-owner inputs",
+   "index": 2,
+   "snapshot": {
+    "as_of": "2026-07-13T13:30:01.000Z",
+    "quotes": [
+     {
+      "source_id": "A",
+      "owner_id": "OWNER-A",
+      "price": 100.02,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "B",
+      "owner_id": "OWNER-B",
+      "price": 100.03,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "C",
+      "owner_id": "OWNER-C",
+      "price": 100.04,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "EUR",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "D",
+      "owner_id": "OWNER-D",
+      "price": 100.03,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     }
+    ]
+   },
+   "expected_status": "consensus",
+   "expected": {
+    "status": "consensus",
+    "reason": "quorum_met",
+    "consensus_price": 100.03,
+    "inliers": [
+     "A",
+     "B",
+     "D"
+    ],
+    "outliers": [],
+    "diagnostics": {
+     "observed_source_count": 4,
+     "eligible_independent_source_count": 3,
+     "minimum_independent_sources": 3,
+     "excluded": [
+      {
+       "source": "C",
+       "reason": "contract_mismatch:currency"
+      }
+     ],
+     "initial_center": 100.03,
+     "mad": 0.0,
+     "robust_scale": 0.0,
+     "adaptive_tolerance": 0.0,
+     "absolute_tolerance": 0.03,
+     "applied_tolerance": 0.03,
+     "maximum_tolerance": 0.15,
+     "zero_mad_policy": "absolute_floor",
+     "comparison_epsilon": 1e-12,
+     "inlier_independent_source_count": 3
+    }
+   }
+  },
+  {
+   "scenario": "eligibility",
+   "label": "Stale, mismatched, and shared-owner inputs",
+   "index": 3,
+   "snapshot": {
+    "as_of": "2026-07-13T13:30:01.000Z",
+    "quotes": [
+     {
+      "source_id": "A",
+      "owner_id": "OWNER-A",
+      "price": 100.03,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "B",
+      "owner_id": "OWNER-B",
+      "price": 100.04,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "C",
+      "owner_id": "OWNER-C",
+      "price": 100.05,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "M1",
+      "owner_id": "OWNER-M",
+      "price": 100.04,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "M2",
+      "owner_id": "OWNER-M",
+      "price": 100.04,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     }
+    ]
+   },
+   "expected_status": "consensus",
+   "expected": {
+    "status": "consensus",
+    "reason": "quorum_met",
+    "consensus_price": 100.04,
+    "inliers": [
+     "A",
+     "B",
+     "C"
+    ],
+    "outliers": [],
+    "diagnostics": {
+     "observed_source_count": 5,
+     "eligible_independent_source_count": 3,
+     "minimum_independent_sources": 3,
+     "excluded": [
+      {
+       "source": "M1",
+       "reason": "shared_owner"
+      },
+      {
+       "source": "M2",
+       "reason": "shared_owner"
+      }
+     ],
+     "initial_center": 100.04,
+     "mad": 0.009999999999990905,
+     "robust_scale": 0.01482579688656917,
+     "adaptive_tolerance": 0.05189028910299209,
+     "absolute_tolerance": 0.03,
+     "applied_tolerance": 0.05189028910299209,
+     "maximum_tolerance": 0.15,
+     "zero_mad_policy": "not_applicable",
+     "comparison_epsilon": 1e-12,
+     "inlier_independent_source_count": 3
+    }
+   }
+  },
+  {
+   "scenario": "eligibility",
+   "label": "Stale, mismatched, and shared-owner inputs",
+   "index": 4,
+   "snapshot": {
+    "as_of": "2026-07-13T13:30:01.000Z",
+    "quotes": [
+     {
+      "source_id": "A",
+      "owner_id": "OWNER-A",
+      "price": 100.04,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "B",
+      "owner_id": "OWNER-B",
+      "price": 100.05,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "M1",
+      "owner_id": "OWNER-M",
+      "price": 100.05,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "M2",
+      "owner_id": "OWNER-M",
+      "price": 100.05,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     }
+    ]
+   },
+   "expected_status": "insufficient_sources",
+   "expected": {
+    "status": "insufficient_sources",
+    "reason": "quorum_not_met_after_eligibility",
+    "consensus_price": null,
+    "inliers": [],
+    "outliers": [],
+    "diagnostics": {
+     "observed_source_count": 4,
+     "eligible_independent_source_count": 2,
+     "minimum_independent_sources": 3,
+     "excluded": [
+      {
+       "source": "M1",
+       "reason": "shared_owner"
+      },
+      {
+       "source": "M2",
+       "reason": "shared_owner"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "scenario": "eligibility",
+   "label": "Stale, mismatched, and shared-owner inputs",
+   "index": 5,
+   "snapshot": {
+    "as_of": "2026-07-13T13:30:01.000Z",
+    "quotes": [
+     {
+      "source_id": "A",
+      "owner_id": "OWNER-A",
+      "price": 100.05,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "B",
+      "owner_id": "OWNER-B",
+      "price": 100.06,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "C",
+      "owner_id": "OWNER-C",
+      "price": 100.07,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "adjusted_close",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "D",
+      "owner_id": "OWNER-D",
+      "price": 100.06,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "midpoint",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     }
+    ]
+   },
+   "expected_status": "insufficient_sources",
+   "expected": {
+    "status": "insufficient_sources",
+    "reason": "quorum_not_met_after_eligibility",
+    "consensus_price": null,
+    "inliers": [],
+    "outliers": [],
+    "diagnostics": {
+     "observed_source_count": 4,
+     "eligible_independent_source_count": 2,
+     "minimum_independent_sources": 3,
+     "excluded": [
+      {
+       "source": "C",
+       "reason": "contract_mismatch:price_type"
+      },
+      {
+       "source": "D",
+       "reason": "contract_mismatch:price_type"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "scenario": "conflict",
+   "label": "Conflict and post-filter quorum loss",
+   "index": 0,
+   "snapshot": {
+    "as_of": "2026-07-13T13:30:01.000Z",
+    "quotes": [
+     {
+      "source_id": "A",
+      "owner_id": "OWNER-A",
+      "price": 100.0,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "B",
+      "owner_id": "OWNER-B",
+      "price": 100.0,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "C",
+      "owner_id": "OWNER-C",
+      "price": 100.0,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "D",
+      "owner_id": "OWNER-D",
+      "price": 101.0,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "E",
+      "owner_id": "OWNER-E",
+      "price": 101.0,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "F",
+      "owner_id": "OWNER-F",
+      "price": 101.0,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     }
+    ]
+   },
+   "expected_status": "disputed",
+   "expected": {
+    "status": "disputed",
+    "reason": "dispersion_exceeds_maximum_tolerance",
+    "consensus_price": null,
+    "inliers": [],
+    "outliers": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    "diagnostics": {
+     "observed_source_count": 6,
+     "eligible_independent_source_count": 6,
+     "minimum_independent_sources": 3,
+     "excluded": [],
+     "initial_center": 100.5,
+     "mad": 0.5,
+     "robust_scale": 0.7412898443291327,
+     "adaptive_tolerance": 2.5945144551519643,
+     "absolute_tolerance": 0.03,
+     "applied_tolerance": 2.5945144551519643,
+     "maximum_tolerance": 0.15,
+     "zero_mad_policy": "not_applicable"
+    }
+   }
+  },
+  {
+   "scenario": "conflict",
+   "label": "Conflict and post-filter quorum loss",
+   "index": 1,
+   "snapshot": {
+    "as_of": "2026-07-13T13:30:01.000Z",
+    "quotes": [
+     {
+      "source_id": "A",
+      "owner_id": "OWNER-A",
+      "price": 100.0,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "B",
+      "owner_id": "OWNER-B",
+      "price": 100.01,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "C",
+      "owner_id": "OWNER-C",
+      "price": 101.0,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     }
+    ]
+   },
+   "expected_status": "disputed",
+   "expected": {
+    "status": "disputed",
+    "reason": "quorum_lost_after_outlier_filter",
+    "consensus_price": null,
+    "inliers": [
+     "A",
+     "B"
+    ],
+    "outliers": [
+     "C"
+    ],
+    "diagnostics": {
+     "observed_source_count": 3,
+     "eligible_independent_source_count": 3,
+     "minimum_independent_sources": 3,
+     "excluded": [],
+     "initial_center": 100.01,
+     "mad": 0.010000000000005116,
+     "robust_scale": 0.01482579688659024,
+     "adaptive_tolerance": 0.05189028910306584,
+     "absolute_tolerance": 0.03,
+     "applied_tolerance": 0.05189028910306584,
+     "maximum_tolerance": 0.15,
+     "zero_mad_policy": "not_applicable",
+     "comparison_epsilon": 1e-12,
+     "inlier_independent_source_count": 2
+    }
+   }
+  },
+  {
+   "scenario": "conflict",
+   "label": "Conflict and post-filter quorum loss",
+   "index": 2,
+   "snapshot": {
+    "as_of": "2026-07-13T13:30:01.000Z",
+    "quotes": [
+     {
+      "source_id": "A",
+      "owner_id": "OWNER-A",
+      "price": 100.0,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "B",
+      "owner_id": "OWNER-B",
+      "price": 100.01,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "C",
+      "owner_id": "OWNER-C",
+      "price": 100.02,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "D",
+      "owner_id": "OWNER-D",
+      "price": 100.03,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     }
+    ]
+   },
+   "expected_status": "consensus",
+   "expected": {
+    "status": "consensus",
+    "reason": "quorum_met",
+    "consensus_price": 100.015,
+    "inliers": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "outliers": [],
+    "diagnostics": {
+     "observed_source_count": 4,
+     "eligible_independent_source_count": 4,
+     "minimum_independent_sources": 3,
+     "excluded": [],
+     "initial_center": 100.015,
+     "mad": 0.00999999999999801,
+     "robust_scale": 0.014825796886579704,
+     "adaptive_tolerance": 0.051890289103028966,
+     "absolute_tolerance": 0.03,
+     "applied_tolerance": 0.051890289103028966,
+     "maximum_tolerance": 0.15,
+     "zero_mad_policy": "not_applicable",
+     "comparison_epsilon": 1e-12,
+     "inlier_independent_source_count": 4
+    }
+   }
+  },
+  {
+   "scenario": "conflict",
+   "label": "Conflict and post-filter quorum loss",
+   "index": 3,
+   "snapshot": {
+    "as_of": "2026-07-13T13:30:01.000Z",
+    "quotes": [
+     {
+      "source_id": "A",
+      "owner_id": "OWNER-A",
+      "price": 99.9,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "B",
+      "owner_id": "OWNER-B",
+      "price": 100.0,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "C",
+      "owner_id": "OWNER-C",
+      "price": 100.1,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "D",
+      "owner_id": "OWNER-D",
+      "price": 100.2,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     }
+    ]
+   },
+   "expected_status": "disputed",
+   "expected": {
+    "status": "disputed",
+    "reason": "dispersion_exceeds_maximum_tolerance",
+    "consensus_price": null,
+    "inliers": [],
+    "outliers": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "diagnostics": {
+     "observed_source_count": 4,
+     "eligible_independent_source_count": 4,
+     "minimum_independent_sources": 3,
+     "excluded": [],
+     "initial_center": 100.05,
+     "mad": 0.09999999999999432,
+     "robust_scale": 0.1482579688658181,
+     "adaptive_tolerance": 0.5189028910303634,
+     "absolute_tolerance": 0.03,
+     "applied_tolerance": 0.5189028910303634,
+     "maximum_tolerance": 0.15,
+     "zero_mad_policy": "not_applicable"
+    }
+   }
+  },
+  {
+   "scenario": "conflict",
+   "label": "Conflict and post-filter quorum loss",
+   "index": 4,
+   "snapshot": {
+    "as_of": "2026-07-13T13:30:01.000Z",
+    "quotes": [
+     {
+      "source_id": "A",
+      "owner_id": "OWNER-A",
+      "price": 100.0,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "B",
+      "owner_id": "OWNER-B",
+      "price": 100.01,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "C",
+      "owner_id": "OWNER-C",
+      "price": 100.02,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "D",
+      "owner_id": "OWNER-D",
+      "price": 100.03,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "E",
+      "owner_id": "OWNER-E",
+      "price": 101.0,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     }
+    ]
+   },
+   "expected_status": "consensus",
+   "expected": {
+    "status": "consensus",
+    "reason": "quorum_met",
+    "consensus_price": 100.015,
+    "inliers": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "outliers": [
+     "E"
+    ],
+    "diagnostics": {
+     "observed_source_count": 5,
+     "eligible_independent_source_count": 5,
+     "minimum_independent_sources": 3,
+     "excluded": [],
+     "initial_center": 100.02,
+     "mad": 0.010000000000005116,
+     "robust_scale": 0.01482579688659024,
+     "adaptive_tolerance": 0.05189028910306584,
+     "absolute_tolerance": 0.03,
+     "applied_tolerance": 0.05189028910306584,
+     "maximum_tolerance": 0.15,
+     "zero_mad_policy": "not_applicable",
+     "comparison_epsilon": 1e-12,
+     "inlier_independent_source_count": 4
+    }
+   }
+  },
+  {
+   "scenario": "conflict",
+   "label": "Conflict and post-filter quorum loss",
+   "index": 5,
+   "snapshot": {
+    "as_of": "2026-07-13T13:30:01.000Z",
+    "quotes": [
+     {
+      "source_id": "A",
+      "owner_id": "OWNER-A",
+      "price": 100.0,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "B",
+      "owner_id": "OWNER-B",
+      "price": 100.01,
+      "event_time": "2026-07-13T13:30:01.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     },
+     {
+      "source_id": "C",
+      "owner_id": "OWNER-C",
+      "price": 100.02,
+      "event_time": "2026-07-13T13:30:00.000Z",
+      "instrument_id": "SYNTH-USD",
+      "currency": "USD",
+      "price_type": "last_trade",
+      "adjustment": "unadjusted",
+      "session": "regular"
+     }
+    ]
+   },
+   "expected_status": "insufficient_sources",
+   "expected": {
+    "status": "insufficient_sources",
+    "reason": "quorum_not_met_after_eligibility",
+    "consensus_price": null,
+    "inliers": [],
+    "outliers": [],
+    "diagnostics": {
+     "observed_source_count": 3,
+     "eligible_independent_source_count": 2,
+     "minimum_independent_sources": 3,
+     "excluded": [
+      {
+       "source": "C",
+       "reason": "stale"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

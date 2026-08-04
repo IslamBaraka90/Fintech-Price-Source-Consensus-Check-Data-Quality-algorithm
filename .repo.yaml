@@ -1,0 +1,54 @@
+repo_slug: "Fintech-Price-Source-Consensus-Check-Data-Quality-algorithm"
+github: "IslamBaraka90/Fintech-Price-Source-Consensus-Check-Data-Quality-algorithm"
+visibility: "public"
+
+derives_from:
+  topic_id: "D01-F04-A03"
+  title: "Price-Source Consensus Check"
+  domain_id: "D01"
+  domain: "Market Data Engineering"
+  family_id: "D01-F04"
+  family: "Data Quality"
+  source_path: "algorithms/domains/D01-market-data-engineering/D01-F04-data-quality/D01-F04-A03-price-source-consensus-check"
+
+article_url: "https://thefintechbuilder.com/market-data-engineering/data-quality/price-source-consensus-check/"
+languages: ["python", "typescript"]
+npm_subpath: "fintech-algorithms/market-data-engineering/data-quality/price-source-consensus-check"
+
+# Split model: the reader keeps the teaching snippet; this repo owns the verdict plus
+# the INDEPENDENCE surface (source_influence, owner_concentration, quorum_sensitivity,
+# tolerance_sweep, exclusion_summary).
+#
+# The surface was chosen because the tutorial returns a verdict and leaves the question
+# of whether that verdict is load bearing:
+#   - source_influence    -> LEAVE-ONE-OUT. A source is "critical" when removing it
+#                            changes the STATUS. Three agreeing sources against a quorum
+#                            of three look robust right up until any one drops, and that
+#                            fragility is completely invisible in the verdict itself.
+#   - owner_concentration -> effective_sources vs observed_sources: how much of the
+#                            redundancy you pay for actually survives the shared-owner
+#                            rule.
+#   - quorum_sensitivity / tolerance_sweep -> both parameters are chosen by judgement
+#                            and never revisited; these show whether the chosen value
+#                            sits on a plateau or one step from a cliff.
+#   - exclusion_summary   -> by_source and by contract FIELD, because currency failing
+#                            is a mapping bug and session failing is a calendar bug.
+#
+# NO STREAMING ENGINE — this is a single-snapshot classifier; cross-time smoothing is
+# explicitly out of scope for the algorithm.
+#
+# FIXTURE NOTE: the monorepo ships TWO datasets. shared-fixture.json uses a simplified
+# {source, price} schema that the implementation cannot consume. The real acceptance
+# data is operational-scenarios.json, whose snapshots are assembled from `sources`
+# (source -> owner_id), the `contract`, and per-snapshot keys: `stale` (a list of source
+# ids to date back past max_age_ms) and `currency`/`price_type` (per-source contract
+# overrides). This repo's fixture freezes the assembled snapshot AND the full verdict
+# for all 24 scenarios, so both ports assert every diagnostic field rather than just the
+# status the dataset shipped with.
+#
+# LOCAL FIX: source_influence originally carried a try/except around the leave-one-out
+# call. It is unreachable — removing a quote can never make a valid snapshot invalid, so
+# consensus() returns insufficient_sources rather than raising. The dead branch was
+# removed and the real semantics tested instead (a snapshot that already failed quorum
+# has nothing "critical" resting on it).
+model: "split"
