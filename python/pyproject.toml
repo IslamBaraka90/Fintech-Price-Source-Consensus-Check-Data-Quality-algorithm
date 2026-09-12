@@ -6,7 +6,6 @@ build-backend = "setuptools.build_meta"
 name = "fintech-price-consensus"
 version = "0.1.0"
 description = "Auditable median/MAD price consensus with owner-independence gating, contract compatibility checks, and leave-one-out fragility analysis."
-readme = "../README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "The Fintech Builder" }]
